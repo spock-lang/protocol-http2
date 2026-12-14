@@ -51,6 +51,18 @@ module Protocol
 			def apply(connection)
 				connection.receive_goaway(self)
 			end
+			
+			def read_payload(stream)
+				super
+				
+				if @stream_id != 0
+					raise ProtocolError, "Goaway applies to connection only, but stream_id was given"
+				end
+				
+				if @length < 8
+					raise FrameSizeError, "Invalid frame length: #{@length} < 8!"
+				end
+			end
 		end
 	end
 end

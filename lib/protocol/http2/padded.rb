@@ -57,7 +57,11 @@ module Protocol
 			# @raises [ProtocolError] If padding length is invalid.
 			def unpack
 				if padded?
-					padding_size = @payload[0].ord
+					if @payload.nil? || @payload.empty?
+						raise FrameSizeError, "Padded frame cannot have empty payload!"
+					end
+					
+					padding_size = @payload.getbyte(0)
 					
 					# 1 byte for the padding octet, and padding_size bytes for the padding itself:
 					data_size = @payload.bytesize - (1 + padding_size)

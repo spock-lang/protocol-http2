@@ -32,7 +32,11 @@ module Protocol
 			def unpack
 				data = super
 				
-				stream_id = data.unpack1(FORMAT)
+				if data.bytesize < 4
+					raise FrameSizeError, "Invalid push promise length: #{data.bytesize} < 4!"
+				end
+				
+				stream_id = data.unpack1(FORMAT) & 0x7fffffff
 				
 				return stream_id, data.byteslice(4, data.bytesize - 4)
 			end

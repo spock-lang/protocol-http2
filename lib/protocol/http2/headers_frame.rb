@@ -46,6 +46,10 @@ module Protocol
 				data = super
 				
 				if priority?
+					if data.bytesize < 5
+						raise FrameSizeError, "Invalid priority header length: #{data.bytesize} < 5!"
+					end
+					
 					# We no longer support priority frames, so strip the data:
 					data = data.byteslice(5, data.bytesize - 5)
 				end
