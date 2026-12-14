@@ -27,7 +27,7 @@ module Protocol
 			# Unpack the window size increment from the frame payload.
 			# @returns [Integer] The window size increment value.
 			def unpack
-				super.unpack1(FORMAT)
+				super.unpack1(FORMAT) & 0x7fffffff
 			end
 			
 			# Read and validate the WINDOW_UPDATE frame payload.
