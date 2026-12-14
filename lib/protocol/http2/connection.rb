@@ -356,15 +356,15 @@ module Protocol
 					
 					return true
 				else
-					# The remote end is updating the settings, we reply with acknowledgement:
-					reply = frame.acknowledge
-					
-					write_frame(reply)
-					
+					# Validate and apply remote settings before acknowledging (RFC 9113 §6.5.3):
 					changes = frame.unpack
 					@remote_settings.update(changes)
 					
 					update_remote_settings(changes)
+					
+					reply = frame.acknowledge
+					
+					write_frame(reply)
 					
 					return false
 				end
